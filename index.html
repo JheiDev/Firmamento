@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Firmamento</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Mono:wght@400&family=Instrument+Sans:wght@400;500;600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="mark"><b>Firmamento</b><span>Mapas del cielo de una noche concreta</span></div>
+    <button class="btn primary" id="dlTop" type="button">Descargar póster</button>
+  </header>
+
+  <main class="app">
+    <div class="controls">
+      <section class="card" aria-labelledby="h1">
+        <h2 id="h1"><i>1</i> El momento</h2>
+        <div class="row">
+          <label class="f">Fecha<input type="date" id="date" value="2024-02-14"></label>
+          <label class="f">Hora local<input type="time" id="time" value="00:00"></label>
+        </div>
+        <label class="f">Lugar
+          <input type="text" id="place" maxlength="48" value="Bogotá" list="placeList" autocomplete="off" placeholder="Escribe una ciudad, p. ej. Medellín">
+          <datalist id="placeList"></datalist>
+        </label>
+        <p class="hint" id="locHint" aria-live="polite">—</p>
+        <label class="tg"><input type="checkbox" id="manual"> Usar coordenadas propias</label>
+        <div class="row3" id="customBox" hidden>
+          <label class="f">Latitud<input type="number" id="lat" step="0.0001" min="-90" max="90" value="4.711"></label>
+          <label class="f">Longitud<input type="number" id="lon" step="0.0001" min="-180" max="180" value="-74.0721"></label>
+          <label class="f">UTC ±h<input type="number" id="utc" step="0.5" min="-12" max="14" value="-5"></label>
+        </div>
+        <p class="hint mono" id="astro">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="h2">
+        <h2 id="h2"><i>2</i> Los textos</h2>
+        <label class="tg"><input type="checkbox" id="showTitle"> Agregar título</label>
+        <label class="f" id="titleBox" hidden>Título<input type="text" id="title" maxlength="48" value="La noche en que nos conocimos"></label>
+        <label class="f">Mensaje<textarea id="message" maxlength="160">Bajo este cielo empezó todo lo que somos.</textarea></label>
+        <div class="toggles">
+          <label class="tg"><input type="checkbox" id="showTime"> Mostrar la hora</label>
+          <label class="tg"><input type="checkbox" id="showCoords"> Mostrar coordenadas</label>
+        </div>
+        <div class="row3">
+          <label class="f">Título<input type="range" id="titleSize" min="0.6" max="1.5" step="0.05" value="1" aria-label="Tamaño del título"></label>
+          <label class="f">Mensaje<input type="range" id="msgSize" min="0.6" max="1.6" step="0.05" value="1" aria-label="Tamaño del mensaje"></label>
+          <label class="f">Lugar y fecha<input type="range" id="textSize" min="0.7" max="1.5" step="0.05" value="1" aria-label="Tamaño de lugar y fecha"></label>
+        </div>
+        <p class="hint">Desliza para cambiar el tamaño de letra de cada bloque.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h3">
+        <h2 id="h3"><i>3</i> El estilo</h2>
+        <div class="swatches" id="themes" role="group" aria-label="Paleta de color"></div>
+        <div class="f" style="gap:5px;display:flex;flex-direction:column"><span class="hint">Forma del mapa</span>
+          <div class="seg" id="shape" role="group" aria-label="Forma del mapa">
+            <button type="button" data-v="circle">Círculo</button>
+            <button type="button" data-v="heart">Corazón</button>
+          </div>
+        </div>
+        <div class="f" style="gap:5px;display:flex;flex-direction:column"><span class="hint">Tipografía</span>
+          <div class="seg" id="font" role="group" aria-label="Tipografía">
+            <button type="button" data-v="serif" style="font-family:var(--f-mark);font-size:15px">Clásica</button>
+            <button type="button" data-v="sans" style="font-family:Jost,sans-serif">Moderna</button>
+            <button type="button" data-v="script" style="font-family:'Pinyon Script',cursive;font-size:16px">Caligráfica</button>
+          </div>
+        </div>
+        <div class="toggles">
+          <label class="tg"><input type="checkbox" id="lines" checked> Constelaciones</label>
+          <label class="tg"><input type="checkbox" id="names"> Nombres</label>
+          <label class="tg"><input type="checkbox" id="milky" checked> Vía Láctea</label>
+          <label class="tg"><input type="checkbox" id="grid" checked> Cuadrícula</label>
+          <label class="tg"><input type="checkbox" id="compass" checked> Brújula y grados</label>
+          <label class="tg"><input type="checkbox" id="ring" checked> Borde del mapa</label>
+          <label class="tg"><input type="checkbox" id="frame" checked> Marco</label>
+          <label class="tg"><input type="checkbox" id="realColor"> Color real de las estrellas</label>
+        </div>
+        <label class="f">Tamaño de las estrellas<input type="range" id="starSize" min="0.6" max="1.8" step="0.05" value="1"></label>
+      </section>
+
+      <section class="card" aria-labelledby="h4">
+        <h2 id="h4"><i>4</i> Tamaño y descarga</h2>
+        <div class="row">
+          <label class="f">Formato
+            <select id="size">
+              <option value="20x30">20 × 30 cm</option>
+              <option value="30x40" selected>30 × 40 cm</option>
+              <option value="40x50">40 × 50 cm</option>
+              <option value="50x70">50 × 70 cm</option>
+              <option value="60x90">60 × 90 cm</option>
+              <option value="21x29.7">A4 · 21 × 29,7 cm</option>
+              <option value="29.7x42">A3 · 29,7 × 42 cm</option>
+              <option value="42x59.4">A2 · 42 × 59,4 cm</option>
+              <option value="8x10in">8 × 10 in</option>
+              <option value="12x16in">12 × 16 in</option>
+              <option value="18x24in">18 × 24 in</option>
+            </select>
+          </label>
+          <label class="f">Resolución
+            <select id="res">
+              <option value="1200">Web y redes · 1200 px</option>
+              <option value="2400">Estándar · 2400 px</option>
+              <option value="4800" selected>Impresión · 4800 px</option>
+              <option value="7200">Máxima · 7200 px</option>
+            </select>
+          </label>
+        </div>
+        <div class="f" style="gap:5px;display:flex;flex-direction:column"><span class="hint">Tipo de archivo</span>
+          <div class="seg" id="fmt" role="group" aria-label="Tipo de archivo">
+            <button type="button" data-v="png">PNG</button>
+            <button type="button" data-v="jpg">JPG</button>
+            <button type="button" data-v="pdf">PDF</button>
+          </div>
+        </div>
+        <p class="hint" id="fmtHint">—</p>
+        <p class="hint mono" id="dpi">—</p>
+        <button class="btn primary" id="dl" type="button">Descargar PNG</button>
+      </section>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="frame" id="frameBox"><canvas id="poster" aria-label="Vista previa del póster"></canvas></div>
+      <div class="meta"><span id="mSize">30 × 40 cm</span><span id="mStars">—</span></div>
+      <div class="status" id="status">Cargando el catálogo de estrellas…</div>
+    </div>
+  </main>
+
+  <!-- Datos y aplicación -->
+  <script src="js/sky.js"></script>
+  <script src="js/cities.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
